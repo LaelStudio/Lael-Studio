@@ -242,6 +242,14 @@ a {
   padding: 40px 10vw;
 }
 
+main section[id] {
+  scroll-margin-top: 75px;
+}
+
+#faq {
+  scroll-margin-top: 35px;
+}
+
 .hero {
   min-height: 600px;
   position: relative;
@@ -2409,6 +2417,7 @@ footer > div {
 
   #faq {
     padding-bottom: 0 !important;
+    scroll-margin-top: 25px;
   }
 
   .faq-list details > summary {
