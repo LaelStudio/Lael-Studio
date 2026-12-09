@@ -170,6 +170,11 @@ if (portfolioSection && portfolioBackground) {
     }
   }
 
+  const renewalFee = document.querySelector('.domain-renewal-fee');
+  if (renewalFee) {
+    renewalFee.textContent = formatPrice(prices.domainRenewalStartingFee);
+  }
+
   const pricingNote = document.querySelector('.pricing-note');
   const pricingNotePrice = pricingNote?.querySelector('.pricing-note-price');
   if (pricingNotePrice) {
