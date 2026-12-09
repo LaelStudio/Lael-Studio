@@ -1224,7 +1224,7 @@ summary span::before {
 }
 
 details[open] summary span::before {
-  content: '\2212';
+  content: none;
 }
 
 .faq-question-text {

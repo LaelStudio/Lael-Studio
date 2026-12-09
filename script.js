@@ -33,6 +33,7 @@ const currencyPrices = {
     packages: { Minimalist: 699, Refined: 1099, Masterpiece: 1399 },
     enquiry: { Minimalist: 699, Refined: 1099, Masterpiece: 1399 },
     domainRenewal: [10, 15],
+    domainRenewalStartingFee: 39,
     additionalSection: 179,
     ecommerceMinimum: 2599,
     minorUpdateFee: 16
@@ -42,6 +43,7 @@ const currencyPrices = {
     packages: { Minimalist: 599, Refined: 899, Masterpiece: 1199 },
     enquiry: { Minimalist: 599, Refined: 899, Masterpiece: 1199 },
     domainRenewal: [10, 20],
+    domainRenewalStartingFee: 36,
     additionalSection: 149,
     ecommerceMinimum: 2199,
     minorUpdateFee: 12
@@ -51,6 +53,7 @@ const currencyPrices = {
     packages: { Minimalist: 499, Refined: 749, Masterpiece: 999 },
     enquiry: { Minimalist: 499, Refined: 749, Masterpiece: 999 },
     domainRenewal: [10, 30],
+    domainRenewalStartingFee: 34,
     additionalSection: 129,
     ecommerceMinimum: 1799,
     minorUpdateFee: 10
@@ -148,14 +151,23 @@ if (portfolioSection && portfolioBackground) {
   });
   updatePackageSelectDiscountState();
 
-  const renewalFaq = [...document.querySelectorAll('.faq-list details')]
-    .find((item) => item.querySelector('summary')?.textContent.includes('renew'));
+  const faqItems = [...document.querySelectorAll('.faq-list details')];
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      faqItems.forEach((otherItem) => {
+        if (otherItem !== item) otherItem.open = false;
+      });
+    });
+  });
+
+  const renewalFaq = faqItems.find((item) => item.querySelector('summary')?.textContent.includes('renew'));
   const renewalAnswer = renewalFaq?.querySelector('p');
   if (renewalAnswer) {
-    renewalAnswer.textContent = renewalAnswer.textContent.replace(
-      /\$\s*[\d,]+[–-]\$?\s*[\d,]+/,
-      `${formatPrice(prices.domainRenewal[0])}–${formatPrice(prices.domainRenewal[1])}`
-    );
+    const renewalStartingFee = renewalAnswer.querySelector('.renewal-starting-fee');
+    if (renewalStartingFee) {
+      renewalStartingFee.textContent = `starting from ${formatPrice(prices.domainRenewalStartingFee)}`;
+    }
   }
 
   const pricingNote = document.querySelector('.pricing-note');
